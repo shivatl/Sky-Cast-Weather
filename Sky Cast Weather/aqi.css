@@ -1,0 +1,198 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 10% 10%, #193b70, transparent 40%),
+        radial-gradient(circle at 90% 40%, #153d50, transparent 40%),
+        #080e1d;
+    min-height: 100vh;
+}
+
+.dashboard {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+header {
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin: 18px 0 5px;
+}
+
+header p,
+.chart-card p {
+    color: #9ba9bf;
+}
+
+.back-btn {
+    color: #72caff;
+    text-decoration: none;
+}
+
+.hero,
+.card,
+.chart-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+}
+
+.hero {
+    padding: 35px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 20px 50px #0005;
+}
+
+.live {
+    color: #57e8a1;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero-info h2 {
+    font-size: 36px;
+}
+
+.hero-info h3 {
+    font-size: 25px;
+}
+
+.gauge {
+    width: 220px;
+    height: 220px;
+    flex-shrink: 0;
+    padding: 14px;
+    border-radius: 50%;
+    background: #ffffff15;
+    box-shadow: 0 0 35px #ffffff12;
+    transition: background 0.8s;
+}
+
+.gauge-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #101a2b;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#aqi-value {
+    font-size: 65px;
+    font-weight: bold;
+}
+
+.gauge small {
+    color: #a8b4c8;
+}
+
+.section-title {
+    margin-top: 45px;
+}
+
+.pollutants {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    padding: 24px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px #0005;
+}
+
+.card p {
+    color: #a5d9ff;
+}
+
+.card h2 {
+    font-size: 32px;
+}
+
+.card small {
+    color: #a0aec0;
+}
+
+.track {
+    height: 7px;
+    background: #ffffff12;
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.track div {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+    border-radius: 10px;
+    transition: width 1.5s ease;
+}
+
+.chart-card {
+    margin-top: 25px;
+    padding: 25px;
+}
+
+.chart-container {
+    height: 300px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #8290a6;
+}
+
+@media (max-width: 750px) {
+    .pollutants {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 400px) {
+    .pollutants {
+        grid-template-columns: 1fr;
+    }
+}
+html {
+    min-height: 100%;
+    overflow-y: auto;
+}
+
+body {
+    min-height: 100vh;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+}

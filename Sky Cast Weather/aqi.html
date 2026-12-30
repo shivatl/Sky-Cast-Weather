@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SkyCast | Air Quality</title>
+    <link rel="stylesheet" href="aqi.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <header>
+            <a href="/" class="back-btn">← Back to Weather</a>
+            <h1>Air Quality</h1>
+            <p>Real-time air pollution monitoring</p>
+        </header>
+
+        <div id="air-data"
+            data-aqi="{{ aqi if aqi is not none else '' }}"
+            data-pm25="{{ pm25 if pm25 is not none else '' }}"
+            data-pm10="{{ pm10 if pm10 is not none else '' }}"
+            data-co="{{ co if co is not none else '' }}"
+            data-no2="{{ no2 if no2 is not none else '' }}"
+            data-so2="{{ so2 if so2 is not none else '' }}"
+            data-o3="{{ ozone if ozone is not none else '' }}">
+        </div>
+
+        <section class="hero">
+
+            <div class="hero-info">
+                <span class="live">● LIVE AIR QUALITY</span>
+                <h2>{{ city }}</h2>
+                <h3 id="status">Loading...</h3>
+                <p id="description"></p>
+            </div>
+
+            <div class="gauge">
+                <div class="gauge-inner">
+                    <span id="aqi-value">--</span>
+                    <small>US AQI</small>
+                </div>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Pollutant Details</h2>
+
+        <div class="pollutants">
+
+            <div class="card">
+                <p>PM2.5</p>
+                <h2 id="pm25">--</h2>
+                <small>Fine particles</small>
+                <div class="track"><div id="bar-pm25"></div></div>
+            </div>
+
+            <div class="card">
+                <p>PM10</p>
+                <h2 id="pm10">--</h2>
+                <small>Coarse particles</small>
+                <div class="track"><div id="bar-pm10"></div></div>
+            </div>
+
+            <div class="card">
+                <p>CO</p>
+                <h2 id="co">--</h2>
+                <small>Carbon monoxide</small>
+                <div class="track"><div id="bar-co"></div></div>
+            </div>
+
+            <div class="card">
+                <p>NO₂</p>
+                <h2 id="no2">--</h2>
+                <small>Nitrogen dioxide</small>
+                <div class="track"><div id="bar-no2"></div></div>
+            </div>
+
+            <div class="card">
+                <p>SO₂</p>
+                <h2 id="so2">--</h2>
+                <small>Sulphur dioxide</small>
+                <div class="track"><div id="bar-so2"></div></div>
+            </div>
+
+            <div class="card">
+                <p>O₃</p>
+                <h2 id="o3">--</h2>
+                <small>Ozone</small>
+                <div class="track"><div id="bar-o3"></div></div>
+            </div>
+
+        </div>
+
+        <section class="chart-card">
+            <h2>Pollution Overview</h2>
+            <p>Current pollutant concentrations in µg/m³</p>
+            <div class="chart-container">
+                <canvas id="pollutionChart"></canvas>
+            </div>
+        </section>
+
+        <section class="chart-card">
+            <h2>Particulate Matter</h2>
+            <p>PM2.5 vs PM10</p>
+            <div class="chart-container">
+                <canvas id="particleChart"></canvas>
+            </div>
+        </section>
+
+        <footer>SkyCast • Air Quality Dashboard</footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="aqi.js"></script>
+
+</body>
+</html>

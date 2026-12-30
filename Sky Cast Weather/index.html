@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SkyCast | Weather Reimagined</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- YAHA HOME BUTTON KA CODE PASTE KARO -->
+
+    <nav class="sky-navigation">
+        <div class="nav-buttons">
+
+            <a href="/" class="nav-button active">
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+            </a>
+
+            <a href="/subscribe" class="nav-button">
+                <span class="nav-icon">✉️</span>
+                <span>Daily Report</span>
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- Tumhari website ka purana code neeche rahega -->
+
+    <div id="loader" class="loader">
+<header class="header">
+
+    <div class="logo">
+        <h1>☁ SkyCast<span>.</span></h1>
+        <p>Weather, reimagined.</p>
+    </div>
+
+    <div class="header-actions">
+
+        <span id="current-date"></span>
+        <span id="current-time"></span>
+
+        <button id="theme-toggle">
+            ☀️ Light Mode
+        </button>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <section class="welcome-section">
+
+        <p class="tagline">
+            YOUR PERSONAL WEATHER COMPANION
+        </p>
+
+        <h2>Explore the weather, anywhere.</h2>
+
+        <p>
+            Real-time weather updates and forecasts
+            for cities around the world.
+        </p>
+
+    </section>
+
+
+    <form method="POST" id="weather-form">
+
+        <input
+            type="text"
+            name="city"
+            placeholder="Search any city..."
+            autocomplete="off"
+            required
+        >
+
+        <button type="submit">
+            Search →
+        </button>
+
+    </form>
+
+
+    {% if error %}
+
+    <div class="error-message">
+        ⚠ {{ error }}
+    </div>
+
+    {% endif %}
+
+
+    <div class="loading" id="loading">
+
+        <div class="spinner"></div>
+
+        <p>Fetching weather data...</p>
+
+    </div>
+
+
+    {% if city %}
+
+    <section class="weather-dashboard">
+
+        <div class="main-weather">
+
+            <div class="weather-info">
+
+                <p class="live-label">● LIVE WEATHER</p>
+
+                <h2>{{ city }}</h2>
+
+                <p>Current weather conditions</p>
+
+                <div class="temperature">
+                    {{ temperature }}<span>°C</span>
+                </div>
+
+                <p>
+                    Feels like {{ feels_like }}°C
+                </p>
+
+            </div>
+
+            <div class="weather-condition">
+
+                <span class="weather-icon">
+                    ☁️
+                </span>
+
+                <h3>{{ weather_description }}</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="section-heading">
+
+            <h2>Today's Highlights</h2>
+
+            <p>More details about today's weather</p>
+
+        </div>
+
+
+        <div class="weather-highlights">
+
+            <div class="weather-card">
+
+                <span class="card-icon">💧</span>
+
+                <h3>Humidity</h3>
+
+                <p>{{ humidity }}%</p>
+
+            </div>
+
+            <div class="weather-card">
+
+                <span class="card-icon">💨</span>
+
+                <h3>Wind Speed</h3>
+
+                <p>{{ wind_speed }} km/h</p>
+
+            </div>
+
+            <div class="weather-card">
+
+                <span class="card-icon">🌡️</span>
+
+                <h3>Temperature</h3>
+
+                <p>{{ temperature }}°C</p>
+
+            </div>
+
+            <div class="weather-card">
+
+                <span class="card-icon">☁️</span>
+
+                <h3>Weather Code</h3>
+
+                <p>{{ weather_code }}</p>
+
+            </div>
+
+            <div class="weather-card">
+
+                <span class="card-icon">🌅</span>
+
+                <h3>Sunrise</h3>
+
+                <p>{{ sunrise }}</p>
+
+            </div>
+
+            <div class="weather-card">
+
+                <span class="card-icon">🌇</span>
+
+                <h3>Sunset</h3>
+
+                <p>{{ sunset }}</p>
+
+            </div>
+
+            <div class="weather-card">
+
+                <span class="card-icon">☀️</span>
+
+                <h3>UV Index</h3>
+
+                <p>{{ uv_index }}</p>
+
+            </div>
+
+            <div class="weather-card">
+
+                <span class="card-icon">👁️</span>
+
+                <h3>Visibility</h3>
+
+                <p>{{ visibility }} km</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOURLY FORECAST -->
+
+    <section class="forecast-section">
+
+        <div class="section-heading">
+
+            <h2>Hourly Forecast</h2>
+
+            <p>See how the day unfolds</p>
+
+        </div>
+
+        <div class="hourly-forecast">
+
+            {% for hour in hourly_forecast %}
+
+            <div class="forecast-card">
+
+                <p>{{ hour.time }}</p>
+
+                <span>{{ hour.icon }}</span>
+
+                <h3>{{ hour.temperature }}°C</h3>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+<section class="aqi-card">
+    <div class="aqi-info">
+        <span>🌬️</span>
+        <div>
+            <h2>Air Quality Index</h2>
+            <p>Check the air quality in your city</p>
+        </div>
+    </div>
+
+    <div class="aqi-slider" id="aqiSlider">
+        <div class="aqi-progress" id="aqiProgress"></div>
+
+        <span class="aqi-text">
+            Slide to Check AQI →
+        </span>
+
+        <div class="aqi-thumb" id="aqiThumb">
+            ❯
+        </div>
+    </div>
+</section>
+
+    <!-- AQI DASHBOARD OVERLAY -->
+      <link rel="stylesheet" href="aqi.html">
+<div class="aqi-overlay" id="aqiOverlay">
+
+    <button class="aqi-close" id="aqiClose">
+        ✕
+    </button>
+
+    <iframe
+        id="aqiFrame"
+        title="Air Quality Dashboard">
+    </iframe>
+
+</div>
+    <!-- 7-DAY FORECAST -->
+
+    <section class="forecast-section">
+
+        <div class="section-heading">
+
+            <h2>7-Day Forecast</h2>
+
+            <p>Plan ahead with confidence</p>
+
+        </div>
+
+        <div class="weekly-forecast">
+
+            {% for day in weekly_forecast %}
+
+            <div class="forecast-card">
+
+                <p>{{ day.date }}</p>
+
+                <span>{{ day.icon }}</span>
+
+                <p>{{ day.description }}</p>
+
+                <h3>
+                    {{ day.max_temp }}° /
+                    {{ day.min_temp }}°
+                </h3>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    {% else %}
+
+    <section class="empty-state">
+
+        <div class="empty-icon">🌤️</div>
+
+        <h2>Discover your sky.</h2>
+
+        <p>
+            Enter a city above to explore its weather.
+        </p>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- SLIDING AQI DASHBOARD -->
+
+    <div class="aqi-overlay" id="aqiOverlay">
+
+        <div class="aqi-panel">
+
+            <button class="aqi-close" id="aqiClose">
+                ✕
+            </button>
+
+            <iframe
+                id="aqiFrame"
+                title="Air Quality Dashboard">
+            </iframe>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+
+    <p>© 2026 SkyCast</p>
+
+    <p>Powered by Open-Meteo</p>
+
+    <p>Built with Python & Flask</p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
